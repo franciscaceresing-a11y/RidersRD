@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 5 Motos Más Rápidas del Mundo</title>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg: #0b0f14;
+            --card: #10161f;
+            --accent: #ff4b4b;
+            --muted: #b4bccc;
+            --text: #ffffff;
+        }
+
+        /* MODO CLARO */
+        .light {
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --muted: #444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.4s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 1rem;
+        }
+
+        /* NAVBAR FIJA */
+        .site-header {
+            background: #0a121c;
+            border-bottom: 1px solid #111a27;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        #menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: .5rem .8rem;
+            border-radius: 6px;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* BOTÓN DE TEMA */
+        #theme-btn {
+            cursor: pointer;
+            font-size: 1.3rem;
+            margin-left: 10px;
+            color: var(--accent);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 3rem;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* ANIMACIÓN TARJETAS */
+        .bike-card {
+            background: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 20px rgb(225, 9, 9);
+        }
+
+        .bike-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .bike-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .bike-content {
+            padding: 1rem;
+        }
+
+        .speed {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .post {
+            background: var(--card);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        /* BOTONES DE REDES */
+        .redes-links a {
+            display: inline-block;
+            margin: .5rem 0;
+            padding: .7rem 1rem;
+            border-radius: 8px;
+            background: var(--accent);
+            color: black;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .redes-links a:hover {
+            transform: translateX(8px);
+        }
+
+        .contacto form {
+            display: grid;
+            gap: 1rem;
+            max-width: 500px;
+        }
+
+        .contacto input,
+        .contacto textarea {
+            width: 100%;
+            padding: .7rem;
+            border-radius: 8px;
+            border: none;
+            background: #0c1826;
+            color: white;
+        }
+
+        .contacto button {
+            background: var(--accent);
+            padding: .7rem;
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid #111a27;
+            color: var(--muted);
+        }
+
+        /* MÓVIL */
+        @media (max-width: 800px) {
+            #menu-toggle {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+                background: #0a1a26;
+                padding: 1rem;
+                position: absolute;
+                right: 1rem;
+                top: 70px;
+                border-radius: 8px;
+            }
+
+            .main-nav.open {
+                display: block;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <h1 class="brand">RidersRD</h1>
+
+            <div style="display:flex;align-items:center;">
+                <button id="menu-toggle">☰</button>
+                <i id="theme-btn" class="fa-solid fa-circle-half-stroke"></i>
+            </div>
+
+            <nav id="main-nav" class="main-nav">
+                <ul>
+                    <li><a href="#top5">Top 5</a></li>
+                    <li><a href="#redes">Redes</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <h2>Top 5 Motos Más Rápidas del Mundo</h2>
+                <p>Velocidad, potencia y máquinas legendarias.</p>
+            </div>
+        </section>
+
+        <section id="top5" class="container top-list">
+
+            <article class="bike-card">
+                <img src="imagenes/h2-1.jpg">
+                <div class="bike-content">
+                    <h4>Kawasaki Ninja H2</h4>
+                    <p class="speed">380–400 km/h</p>
+                </div>
+            </article>
+
+            <article class="bike-card">
+                <img src="imagenes/hayabusa-1.jpg">
+                <div class="bike-content">
+                    <h4>Suzuki Hayabusa GSX1300R</h4>
+                    <p class="speed">320–340 km/h</p>
+                </div>
+            </article>
+
+            <article class="bike-card">
+                <img src="imagenes/s1000rr-1.jpg">
+                <div class="bike-content">
+                    <h4>BMW S1000RR</h4>
+                    <p class="speed">300+ km/h</p>
+                </div>
+            </article>
+
+            <article class="bike-card">
+                <img src="imagenes/panigale-1.jpg">
+                <div class="bike-content">
+                    <h4>Ducati Panigale V4R</h4>
+                    <p class="speed">305–330 km/h</p>
+                </div>
+            </article>
+
+            <article class="bike-card">
+                <img src="imagenes/cbr1000rr-1.jpg">
+                <div class="bike-content">
+                    <h4>Honda CBR1000RR-R Fireblade SP</h4>
+                    <p class="speed">300 km/h</p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Redes -->
+        <section id="redes" class="container post">
+            <h3>Redes</h3>
+
+            <div class="redes-links">
+                <a href="https://www.instagram.com/ridersrd?igsh=MTFnZHo1cHFweGJlNw==" target="_blank">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a><br>
+
+                <a href="http://tiktok.com/@ridersrd" target="_blank">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </section>
+
+        <!-- Preguntas -->
+        <section id="preguntas" class="container contacto">
+            <h3>Preguntas</h3>
+            <form action="https://formspree.io/f/myzrjzlz" method="POST">
+                <label>Tu Pregunta
+                    <textarea name="pregunta" rows="4" required></textarea>
+                </label>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span>RidersRD</p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        /* MENÚ */
+        document.getElementById("menu-toggle").addEventListener("click", () => {
+            document.getElementById("main-nav").classList.toggle("open");
+        });
+
+         /* MODO OSCURO / CLARO */
+        const themeBtn = document.getElementById("theme-btn");
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light");
+        });
+    </script>
+
+</body>
+</html>
